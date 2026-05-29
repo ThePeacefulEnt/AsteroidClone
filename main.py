@@ -18,11 +18,13 @@ def main():
              if event.type == pygame.QUIT:
                  pygame.quit()
                  return
-        
-        
-        Clock.tick(60)
+
+
+
         dt = Clock.tick(60) / 1000
+
         screen.fill("black", rect=None, special_flags=0)
+        player.update(dt)
         player.draw(screen)
         pygame.display.flip()
 
