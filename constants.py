@@ -4,3 +4,7 @@ player_radius = 20
 line_width = 2
 player_turn_speed = 300
 player_speed = 200
+asteroid_min_radius = 20
+asteroid_kinds = 3
+asteroid_spawn_rate_seconds = 0.8
+asteroid_max_radius = asteroid_min_radius * asteroid_kinds
