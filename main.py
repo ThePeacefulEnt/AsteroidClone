@@ -10,9 +10,14 @@ from shot import Shot
 def main():
     print(f"Starting Asteroids with pygame version: VERSION")
     pygame.init()
+    pygame.font.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     Clock = pygame.time.Clock()
     dt = 0.0
+
+    #score setup
+    score = 0
+    game_font = pygame.font.Font(None, 36)
     #Groups
     asteroids = pygame.sprite.Group()
     updatable = pygame.sprite.Group()
@@ -54,13 +59,22 @@ def main():
                     log_event("asteroid_shot")
                     shot.kill()
                     asteroid.split()
+                    if asteroid.radius > 40:
+                        score += 20
+                    elif asteroid.radius > 20:
+                        score += 50
+                    else:
+                        score += 100
+                    break
             else:
                 pass
 
         #redraw each frame
         for item in drawable:
             item.draw(screen)
-
+        #draw in the score
+        score_surface = game_font.render(f"Score: {score}", True, (255, 255, 255))
+        screen.blit(score_surface, (20, 20))
         pygame.display.flip()
 
 
