@@ -6,6 +6,7 @@ from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT, player_radius
 from circleshape import *
+from shot import Shot
 def main():
     print(f"Starting Asteroids with pygame version: VERSION")
     pygame.init()
@@ -16,14 +17,18 @@ def main():
     asteroids = pygame.sprite.Group()
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
     #Containers
     Player.containers = (updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable,)
+    Shot.containers = (shots, updatable, drawable)
+
     #Player creation
     player = Player(x = SCREEN_WIDTH / 2, y = SCREEN_HEIGHT / 2)
     active_field = AsteroidField()
+
     #Game Loop starts
     while True:
         log_state()
@@ -42,7 +47,13 @@ def main():
         #check for collisions
         for asteroid in asteroids:
             if asteroid.collides_with(player):
-                raise sys.exit(["Game over!"])
+                log_event("player_hit")
+                sys.exit(["Game over!"])
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.split()
             else:
                 pass
 
@@ -58,3 +69,4 @@ if __name__ == "__main__":
 
 print(f"Screen width: {SCREEN_WIDTH}")
 print(f"Screen height: {SCREEN_HEIGHT}")
+
